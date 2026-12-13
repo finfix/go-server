@@ -7,8 +7,6 @@ import (
 	settingsService "server/internal/modules/settings/service"
 )
 
-const adminUser = 15
-
 var tracer = otel.Tracer("/server/internal/modules/scheduler/service")
 
 type Scheduler struct {

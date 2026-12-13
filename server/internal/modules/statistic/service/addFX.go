@@ -79,7 +79,7 @@ func (c seriesCalculator) addFX(filters model.Filters) error {
 		switch {
 		case otherType == accountType.Balancing:
 			corrections.Values[index] = corrections.Values[index].Add(flow)
-		case (otherType == accountType.Regular || otherType == accountType.Debt) && !(fromMoney && toMoney):
+		case (otherType == accountType.Regular || otherType == accountType.Debt) && (!fromMoney || !toMoney):
 			transfers.Values[index] = transfers.Values[index].Add(flow)
 		default:
 			// Обмен между выбранными счетами, доход или расход: стоимость отданного минус полученного

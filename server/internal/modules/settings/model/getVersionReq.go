@@ -23,7 +23,7 @@ func (p ProtoGetVersionReq) ConvertToModel() (res GetVersionReq, err error) {
 		return res, errors.BadRequest.New("GetVersionRequest is required")
 	}
 
-	applicationType, err := applicationType.ProtoApplicationType{p.ApplicationType}.ConvertToModel()
+	applicationType, err := applicationType.ProtoApplicationType{ApplicationType: p.ApplicationType}.ConvertToModel()
 	if err != nil {
 		return res, err
 	}

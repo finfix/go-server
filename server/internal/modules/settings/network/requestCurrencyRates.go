@@ -40,7 +40,7 @@ func requestCurrencyRates(ctx context.Context, urlString string, urlValues url.V
 	if err != nil {
 		return nil, time.Time{}, errors.BadGateway.Wrap(err).WithContextParams(ctx)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	// Смотрим код ответа и декодируем
 	if resp.StatusCode != http.StatusOK {

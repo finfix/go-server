@@ -69,7 +69,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	defer database.Close()
+	defer func() { _ = database.Close() }()
 	repository := settingsRepository.NewSettingsRepository(database)
 
 	// Дни, которые уже загружены

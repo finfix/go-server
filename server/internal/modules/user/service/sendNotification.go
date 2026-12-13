@@ -34,7 +34,7 @@ func (s *UserService) SendNotification(ctx context.Context, userID uuid.UUID, pu
 		}
 
 		// Смотрим на операционную систему и отправляем уведомление
-		switch device.DeviceInformation.NameOS {
+		switch device.NameOS {
 		case osType.IOS, osType.IPadOS, osType.OSX, osType.WatchOS:
 			_, err = s.pushNotificator.SendNotification(ctx, model2.SendNotificationReq{
 				Notification: model2.NotificationSettings{
@@ -44,11 +44,11 @@ func (s *UserService) SendNotification(ctx context.Context, userID uuid.UUID, pu
 					Badge:    &push.BadgeCount,
 				},
 				NotificationToken: *device.NotificationToken,
-				BundleID:          device.ApplicationInformation.BundleID,
+				BundleID:          device.BundleID,
 			})
 
 		case osType.Android:
-			break
+			// Пуши на Android пока не отправляем
 		}
 		if err != nil {
 			log.WithContextParams(ctx).Error(err)
