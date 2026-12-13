@@ -162,7 +162,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	defer pgsql.Close()
+	defer func() { _ = pgsql.Close() }()
 
 	// Запускаем миграции в базе данных
 	// TODO: Подумать, как откатывать миграции при ошибках
@@ -203,7 +203,7 @@ func run() error {
 		return err
 	}
 	if conf.Telegram.IsEnabled {
-		defer tgBotService.Bot.Close()
+		defer func() { _, _ = tgBotService.Bot.Close() }()
 	}
 
 	log.Info("Инициализируем сервис пушей")
@@ -379,7 +379,7 @@ func run() error {
 	if err != nil {
 		return errors.InternalServer.Wrap(err)
 	}
-	defer grpcLn.Close()
+	defer func() { _ = grpcLn.Close() }()
 
 	// Настраиваем и получаем HTTP-сервер
 	httpServer, err := fiber2.GetDefaultServer(conf.ServiceName, nil)

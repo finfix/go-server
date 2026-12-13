@@ -71,7 +71,7 @@ func run(m *testing.M) int {
 		fmt.Println(err)
 		return 1
 	}
-	defer database.Close()
+	defer func() { _ = database.Close() }()
 
 	// Накатываем миграции так же, как при старте сервера
 	postgreSQLMigrator, err := migrator.NewMigrator(migrator.MigratorConfig{
